@@ -39,3 +39,7 @@ The APK is `bridge/app/build/outputs/apk/debug/app-debug.apk`.
 | | `K` | press received |
 | | `S1P` `S0L` `S-` | playing or paused, on phone or laptop; no player |
 | | `T...` `U...` | title, and the rest of it (20 bytes per message) |
+
+## License
+
+[MIT](LICENSE)
