@@ -3,6 +3,11 @@
 Music controls on an Ollee Watch for the phone's players and, through KDE
 Connect, the laptop's.
 
+> [!NOTE]
+> This is a developer-only version for now. It isn't available on Google Play,
+> and there is no ready-made APK: you need to build the Android app yourself and
+> install it with `adb`. See [Install](#install).
+
 | Playing on the laptop | Track title scrolling | Paused on the phone |
 |---|---|---|
 | <img src="docs/laptop-playing.png" width="240" alt="Watch showing PLAY with the LAP indicator lit"> | <img src="docs/title.png" width="240" alt="Watch showing the first six letters of Stereo Hearts"> | <img src="docs/phone-paused.png" width="240" alt="Watch showing PAUSE"> |
