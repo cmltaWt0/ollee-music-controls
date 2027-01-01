@@ -3,6 +3,12 @@
 Music controls on an Ollee Watch for the phone's players and, through KDE
 Connect, the laptop's.
 
+| Playing on the laptop | Track title scrolling | Paused on the phone |
+|---|---|---|
+| <img src="docs/laptop-playing.png" width="240" alt="Watch showing PLAY with the LAP indicator lit"> | <img src="docs/title.png" width="240" alt="Watch showing the first six letters of Stereo Hearts"> | <img src="docs/phone-paused.png" width="240" alt="Watch showing PAUSE"> |
+
+Screenshots from the [Ollee Watch Forge emulator](https://github.com/olleewatch/forge_emulator).
+
     watch/music.js  --Forge BLE service-->  bridge/ (Android)  -->  media sessions
 
 - `watch/music.js`: the Forge app.
