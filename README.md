@@ -18,6 +18,72 @@ Connect, the laptop's.
   lets notification listeners control other apps' media. It filters out every
   notification and has no internet permission.
 
+## Install
+
+You need an Ollee Watch with Forge (firmware 00.01.13 or later), the official
+Ollee app, and a phone with Android 13 or later. Tested on a Pixel 8 with
+Android 17.
+
+### 1. Watch app
+
+1. Copy `watch/music.js` to the phone.
+2. In the Ollee app, open **Settings > Forge Apps > Load from file** and pick it.
+3. Choose a Forge slot (A, B or C) and send it to the watch.
+
+Until the bridge is running, the watch app shows `no APP`.
+
+### 2. Bridge app
+
+[Build the APK](#build), then install it with
+[adb](https://developer.android.com/tools/adb). Opening the APK on the phone may
+not work: Android can block sideloaded apps that ask for notification access.
+
+To install over Wi-Fi, with the phone and computer on the same network:
+
+1. On the phone, open **Settings > About phone** and tap **Build number** 7 times.
+2. In **Settings > System > Developer options**, turn on **Wireless debugging**
+   and open it.
+3. Tap **Pair device with pairing code**, and use the address and code it shows:
+
+       adb pair <ip>:<pairing port> <code>
+
+4. Connect with the address on the main Wireless debugging screen (its port is
+   different), then install:
+
+       adb connect <ip>:<port>
+       adb install -r bridge/app/build/outputs/apk/debug/app-debug.apk
+
+Turn Wireless debugging off again when you're done.
+
+### 3. Set up the bridge
+
+Open **Ollee Music Bridge** and follow its buttons:
+
+1. **Allow Bluetooth**.
+2. **Allow media control**: turn on Ollee Music Bridge in the list. If Android
+   says the setting is restricted, open the app's App info, tap
+   **⋮ > Allow restricted settings**, and try again.
+3. **Choose watch**: let the Ollee app connect to the watch first, so that it
+   appears in the list.
+
+**Test play/pause** checks media control without the watch.
+
+### 4. Laptop (optional)
+
+Pair the phone and laptop with [KDE Connect](https://kdeconnect.kde.org/), and
+keep its media control notification enabled on the phone. The laptop's player
+then shows up like any other player.
+
+### Troubleshooting
+
+| Watch shows | Meaning |
+|---|---|
+| `no bt` | no phone is connected to the watch |
+| `no APP` | the phone is connected, but the bridge didn't answer |
+| `nonE` | there is no player to control |
+
+The log at the bottom of the bridge app shows each message to and from the watch.
+
 ## Build
 
     cd bridge && ./gradlew testDebugUnitTest lintDebug assembleDebug
